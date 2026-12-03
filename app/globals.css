@@ -1,0 +1,403 @@
+
+@import "tailwindcss";
+
+/* WARNA UTAMA */
+:root {
+  --background: #e8f2eb;
+  --foreground: #253c31;
+  --dark-green: #204b3a;
+  --main-green: #2c5b46;
+  --white: #ffffff;
+  --muted: #829187;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 13px;
+}
+
+.menu-icon {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: brightness(0) invert(1);
+}
+/* LAYOUT UTAMA */
+
+.dashboard-layout {
+  display: flex;
+  min-height: 100vh;
+  padding: 20px;
+  gap: 20px;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+  width: 230px;
+  min-width: 230px;
+  background: var(--dark-green);
+  border-radius: 24px;
+  color: white;
+  padding: 28px 18px;
+  display: flex;
+  flex-direction: column;
+}
+
+.logo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 5px;
+}
+
+.logo-image {
+   width: 350px;
+  height: auto;
+  object-fit: contain;
+  transform: scale(1.15);
+}
+
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: white;
+  text-decoration: none;
+}
+
+.menu-item:hover,
+.menu-item.active {
+  background: #37654f;
+}
+
+.logout {
+  margin-top: auto;
+  background: transparent;
+  border: none;
+  color: white;
+  text-align: left;
+  padding: 12px;
+  cursor: pointer;
+}
+
+/* HEADER */
+
+.main-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.header h2 {
+  font-size: 24px;
+  margin: 0 0 5px;
+  font-weight: 700;
+}
+
+.header p {
+  color: var(--muted);
+  font-size: 11px;
+  margin: 0;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.user-avatar {
+  color: var(--dark-green);
+  font-size: 24px;
+}
+
+/* NOTIFICATION */
+
+.notification-wrapper {
+  position: relative;
+}
+
+.notification-button {
+  position: relative;
+  border: none;
+  background: white;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  cursor: pointer;
+  font-size: 17px;
+}
+
+.notification-count {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  background: #d9534f;
+  color: white;
+  border-radius: 50%;
+  width: 17px;
+  height: 17px;
+  font-size: 10px;
+  display: grid;
+  place-items: center;
+}
+
+.notification-dropdown {
+  position: absolute;
+  right: 0;
+  top: 45px;
+  width: 250px;
+  background: white;
+  border-radius: 12px;
+  padding: 15px;
+  box-shadow: 0 5px 20px #00000015;
+  z-index: 10;
+}
+
+.notification-dropdown h3 {
+  margin: 0 0 10px;
+}
+
+.notification-item {
+  padding: 10px 0;
+  border-top: 1px solid #edf0ed;
+}
+
+/* SUMMARY CARDS */
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.summary-card {
+  background: white;
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 3px 10px #214b3810;
+}
+
+.summary-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+}
+
+.summary-card h3 {
+  font-size: 25px;
+  margin: 12px 0 7px;
+}
+
+.summary-card p {
+  font-size: 10px;
+  color: var(--muted);
+  margin: 0;
+}
+
+.status-icon.green {
+  color: #2e7651;
+}
+
+.status-icon.yellow {
+  color: #e4a82e;
+}
+
+.status-icon.red {
+  color: #d9534f;
+}
+
+/* DAFTAR BAHAN BAKU DAN AKTIVITAS */
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(220px, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.panel {
+  background: white;
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 3px 10px #214b3810;
+}
+
+.panel h3 {
+  font-size: 14px;
+  margin: 0;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.small-label {
+  color: #2d7950;
+  font-size: 10px;
+}
+
+/* TABEL STOK */
+
+.stock-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.stock-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 5px;
+  border-bottom: 1px dotted #80a58f;
+  font-size: 11px;
+}
+
+.stock-status {
+  font-size: 10px;
+  padding: 4px 8px;
+  border-radius: 20px;
+}
+
+.stock-status.safe {
+  color: #28774c;
+  background: #e3f4e9;
+}
+
+.stock-status.low {
+  color: #a66c00;
+  background: #fff3d7;
+}
+
+.stock-status.empty {
+  color: #bd3333;
+  background: #ffe5e5;
+}
+
+/* AKTIVITAS CLOSING */
+
+.activity-panel h3 {
+  margin-bottom: 15px;
+}
+
+.activity-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 0;
+  border-bottom: 1px solid #edf0ed;
+}
+
+.activity-item h4 {
+  font-size: 11px;
+  margin: 0 0 5px;
+}
+
+.activity-item p {
+  font-size: 10px;
+  color: var(--muted);
+  margin: 0;
+}
+
+.activity-item > span {
+  font-size: 10px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1000px) {
+  .summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .dashboard-layout {
+    padding: 10px;
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    min-width: 0;
+    border-radius: 18px;
+    padding: 15px;
+  }
+
+  .logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 5px;;
+  }
+
+  .sidebar nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .menu-item {
+    padding: 8px;
+    font-size: 11px;
+  }
+
+  .logout {
+    margin-top: 10px;
+  }
+
+  .header h2 {
+    font-size: 19px;
+  }
+
+  .summary-grid {
+    gap: 10px;
+  }
+
+  .summary-card {
+    padding: 12px;
+  }
+
+  .summary-card h3 {
+    font-size: 22px;
+  }
+}
